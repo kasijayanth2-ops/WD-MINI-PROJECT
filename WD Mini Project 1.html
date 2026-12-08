@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePlus | Online Healthcare</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #183247;
+      background: #f5fbfc;
+      line-height: 1.6;
+    }
+    /* Navigation bar */
+    .navbar {
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      background: #ffffff;
+      box-shadow: 0 3px 15px rgba(18, 67, 82, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      color: #087f8c;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+    .logo span { color: #183247; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #355166;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: #0796a5; }
+    .nav-button {
+      color: white !important;
+      background: #078b98;
+      padding: 11px 19px;
+      border-radius: 8px;
+      transition: background 0.25s ease, transform 0.25s ease !important;
+    }
+    .nav-button:hover {
+      color: white !important;
+      background: #066b78;
+      transform: translateY(-2px);
+    }
+    .hero {
+      min-height: 470px;
+      padding: 75px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      background: linear-gradient(115deg, #e6f8f7, #f5fbfc 65%);
+    }
+    .hero-copy { max-width: 590px; }
+    .eyebrow {
+      display: inline-block;
+      color: #078b98;
+      background: #d8f2ef;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      color: #16384b;
+      font-size: clamp(36px, 5vw, 57px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+    .hero-copy p { color: #5c7180; font-size: 17px; max-width: 510px; }
+    .primary-button {
+      display: inline-block;
+      margin-top: 27px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      background: #078b98;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background .25s, transform .25s;
+    }
+    .primary-button:hover { background: #066b78; transform: translateY(-3px); }
+    .hero-art {
+      width: min(38vw, 390px);
+      min-width: 240px;
+      aspect-ratio: 1;
+      border-radius: 48% 52% 42% 58%;
+      background: #c9efea;
+      display: grid;
+      place-items: center;
+      color: #078b98;
+      font-size: 105px;
+      box-shadow: 20px 22px 0 #e0f5f2;
+    }
+    .section { padding: 65px 7%; text-align: center; }
+    .section h2 { font-size: 32px; color: #16384b; margin-bottom: 10px; }
+    .section-intro { color: #6b7e8a; margin: 0 auto 32px; max-width: 620px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      text-align: left;
+    }
+    .service-card {
+      background: white;
+      padding: 27px;
+      border-radius: 14px;
+      border: 1px solid #e4eff0;
+      box-shadow: 0 8px 25px rgba(22, 56, 75, .05);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 30px rgba(22, 56, 75, .11);
+    }
+    .service-icon { font-size: 31px; margin-bottom: 12px; }
+    .service-card h3 { color: #16384b; margin-bottom: 8px; }
+    .service-card p { color: #6b7e8a; font-size: 14px; }
+    .appointment {
+      margin: 0 7% 65px;
+      padding: 35px;
+      text-align: center;
+      border-radius: 16px;
+      color: white;
+      background: #087f8c;
+    }
+    .appointment h2 { font-size: 28px; margin-bottom: 8px; }
+    .appointment p { color: #e2f5f4; }
+    .appointment a {
+      display: inline-block;
+      margin-top: 18px;
+      background: white;
+      color: #087f8c;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .25s, background .25s;
+    }
+    .appointment a:hover { background: #e5f7f5; transform: translateY(-2px); }
+    footer {
+      background: #16384b;
+      color: #d8e6eb;
+      text-align: center;
+      padding: 22px 7%;
+      font-size: 14px;
+    }
+    @media (max-width: 760px) {
+      .navbar { flex-wrap: wrap; justify-content: center; }
+      .nav-links { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 14px 20px; }
+      .hero { flex-direction: column; text-align: center; padding-top: 55px; }
+      .hero-art { width: 240px; min-width: 0; font-size: 75px; }
+      .cards { grid-template-columns: 1fr; }
+      .appointment { margin-left: 5%; margin-right: 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="#">Care<span>Plus</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-button" href="#appointment">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR HEALTH, OUR PRIORITY</span>
+        <h1>Healthcare made simple and accessible.</h1>
+        <p>Connect with healthcare professionals, explore helpful services, and take the next step toward better everyday wellbeing.</p>
+        <a class="primary-button" href="#appointment">Get Started</a>
+      </div>
+      <div class="hero-art" aria-label="Medical cross symbol" role="img">✚</div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Our Healthcare Services</h2>
+      <p class="section-intro">Explore convenient care options designed to help you find the support you need.</p>
+      <div class="cards">
+        <article class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3>Online Consultation</h3>
+          <p>Learn about virtual consultations and connect with a qualified healthcare professional.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">📅</div>
+          <h3>Appointment Booking</h3>
+          <p>View a simple appointment section and plan a visit with a healthcare provider.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">💊</div>
+          <h3>Health Information</h3>
+          <p>Find general wellness information and useful reminders for everyday health.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="appointment" id="appointment">
+      <h2>Take a step toward better health</h2>
+      <p>This is a front-end mini-project demonstration. It does not submit real bookings.</p>
+      <a href="#contact">Contact Us</a>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>© 2026 CarePlus Online Healthcare | Student Mini Project</p>
+  </footer>
+</body>
+</html>
